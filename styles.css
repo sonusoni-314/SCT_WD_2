@@ -1,0 +1,275 @@
+:root {
+  --bg: #14121d;
+  --bg-soft: #1e1a2b;
+  --accent: #46f0d6;
+  --accent-2: #ff6a8b;
+  --text: #f7f3ff;
+  --muted: #b9b2c9;
+  --ring: #2f2a3f;
+  --shadow: 0 25px 60px rgba(10, 7, 23, 0.4);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  background: radial-gradient(circle at top left, #2c2841 0%, #15121f 55%, #0e0c16 100%);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  position: relative;
+}
+
+.app::before,
+.app::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  opacity: 0.7;
+  z-index: 0;
+}
+
+.app::before {
+  top: -40px;
+  right: 40px;
+  border: 1px solid rgba(255, 106, 139, 0.6);
+}
+
+.app::after {
+  bottom: 20px;
+  left: -40px;
+  background: linear-gradient(140deg, rgba(70, 240, 214, 0.4), transparent 70%);
+}
+
+.hero {
+  text-align: left;
+  max-width: 560px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-family: "Oswald", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-family: "Oswald", sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.2rem);
+  margin: 0 0 16px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.timer-card,
+.laps-card {
+  background: var(--bg-soft);
+  border-radius: 24px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.timer-card {
+  display: grid;
+  gap: 24px;
+}
+
+.ring {
+  position: relative;
+  width: min(320px, 80vw);
+  margin: 0 auto;
+}
+
+.ring svg {
+  width: 100%;
+  height: auto;
+  transform: rotate(-90deg);
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--ring);
+  stroke-width: 16;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 16;
+  stroke-linecap: round;
+  stroke-dasharray: 528;
+  stroke-dashoffset: 528;
+  transition: stroke-dashoffset 0.2s ease;
+}
+
+.time-display {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.label {
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.value {
+  font-size: 1.2rem;
+  margin: 0;
+  font-weight: 600;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 12px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background: linear-gradient(135deg, var(--accent), #37c2ff);
+  color: #0a0a12;
+  box-shadow: 0 10px 30px rgba(70, 240, 214, 0.35);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.text {
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 0;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+
+button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.laps-card {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.laps-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.laps-header h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.laps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 320px;
+  overflow: auto;
+  display: grid;
+  gap: 12px;
+}
+
+.laps li {
+  padding: 12px 16px;
+  background: rgba(20, 18, 29, 0.6);
+  border-radius: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.95rem;
+}
+
+.laps .placeholder {
+  color: var(--muted);
+  font-style: italic;
+  justify-content: center;
+}
+
+.lap-label {
+  font-weight: 600;
+}
+
+.lap-time {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .app {
+    padding: 32px 18px 48px;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .ring {
+    width: min(280px, 90vw);
+  }
+}

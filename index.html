@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch Web Application</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Oswald:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <p class="eyebrow">Task 02</p>
+        <h1>Stopwatch Web Application</h1>
+        <p class="subtitle">
+          Create, track, and record precise intervals with a bold, tactile timer
+          experience.
+        </p>
+      </header>
+
+      <main class="panel">
+        <section class="timer-card" aria-live="polite">
+          <div class="ring">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="ring-track" cx="100" cy="100" r="84" />
+              <circle class="ring-progress" cx="100" cy="100" r="84" />
+            </svg>
+            <div class="time-display" id="timeDisplay">00:00.00</div>
+          </div>
+          <div class="meta">
+            <div>
+              <p class="label">Current Lap</p>
+              <p class="value" id="lapTimer">00:00.00</p>
+            </div>
+            <div>
+              <p class="label">Total Laps</p>
+              <p class="value" id="lapCount">0</p>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="primary" id="startBtn">Start</button>
+            <button class="ghost" id="lapBtn" disabled>Lap</button>
+            <button class="ghost" id="resetBtn" disabled>Reset</button>
+          </div>
+        </section>
+
+        <aside class="laps-card">
+          <div class="laps-header">
+            <h2>Laps</h2>
+            <button class="text" id="clearLapsBtn" disabled>Clear</button>
+          </div>
+          <ol class="laps" id="lapsList">
+            <li class="placeholder">No laps yet. Hit Lap to capture a split.</li>
+          </ol>
+        </aside>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
